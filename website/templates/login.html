@@ -3,7 +3,7 @@
 {% block content %}
 <div class="auth-card">
   <h1>Log in</h1>
-  <p class="muted">Welcome back to Pharos Books.</p>
+  <p class="muted">Welcome back to ANU Books.</p>
   <form method="post" action="{{ url_for('login', next=request.args.get('next')) }}">
     <label>Email
       <input type="email" name="email" required value="{{ form.get('email', '') }}">
@@ -14,10 +14,5 @@
     <button class="btn btn-primary btn-block" type="submit">Log in</button>
   </form>
   <p class="auth-alt">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
-  <div class="demo-box">
-    <b>Demo accounts</b> (password <code>123456</code>)<br>
-    admin@pharosbooks.com — admin<br>
-    aya@example.com — customer
-  </div>
 </div>
 {% endblock %}

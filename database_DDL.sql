@@ -22,7 +22,7 @@ CREATE TABLE users (
     CONSTRAINT uq_users_email  UNIQUE (email),
     CONSTRAINT ck_users_name   CHECK (CHAR_LENGTH(full_name) >= 2),
     CONSTRAINT ck_users_email  CHECK (email LIKE '%_@_%._%')
-) ENGINE = InnoDB;
+) 
 
 
 CREATE TABLE addresses (
@@ -38,7 +38,7 @@ CREATE TABLE addresses (
                                   ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT ck_addr_street     CHECK (CHAR_LENGTH(street) >= 4),
     CONSTRAINT ck_addr_city       CHECK (CHAR_LENGTH(city) >= 2)
-) ENGINE = InnoDB;
+) 
 
 
 CREATE TABLE categories (
@@ -47,7 +47,7 @@ CREATE TABLE categories (
     description VARCHAR(255) NULL,
     CONSTRAINT pk_categories    PRIMARY KEY (category_id),
     CONSTRAINT uq_categories_nm UNIQUE (name)
-) ENGINE = InnoDB;
+) 
 
 
 CREATE TABLE suppliers (
@@ -59,7 +59,7 @@ CREATE TABLE suppliers (
     city           VARCHAR(60)  NULL,
     address        VARCHAR(200) NULL,
     CONSTRAINT pk_suppliers PRIMARY KEY (supplier_id)
-) ENGINE = InnoDB;
+) 
 
 
 CREATE TABLE products (
@@ -87,7 +87,7 @@ CREATE TABLE products (
     CONSTRAINT ck_prod_reorder    CHECK (reorder_level >= 0),
     CONSTRAINT ck_prod_title      CHECK (CHAR_LENGTH(title) >= 2),
     CONSTRAINT ck_prod_isbn_len   CHECK (isbn IS NULL OR CHAR_LENGTH(isbn) IN (10, 13))
-) ENGINE = InnoDB;
+) 
 
 CREATE INDEX idx_products_stock ON products(stock_qty);
 
@@ -103,7 +103,7 @@ CREATE TABLE supplier_orders (
     CONSTRAINT pk_supplier_orders  PRIMARY KEY (supplier_order_id),
     CONSTRAINT fk_sorder_supplier  FOREIGN KEY (supplier_id) REFERENCES suppliers(supplier_id)
                                    ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE = InnoDB;
+) 
 
 
     so_item_id        INT UNSIGNED  NOT NULL AUTO_INCREMENT,
@@ -121,7 +121,7 @@ CREATE TABLE supplier_orders (
     CONSTRAINT ck_soi_qty_ord     CHECK (qty_ordered > 0),
     CONSTRAINT ck_soi_qty_recv    CHECK (qty_received >= 0 AND qty_received <= qty_ordered),
     CONSTRAINT ck_soi_cost        CHECK (unit_cost >= 0)
-) ENGINE = InnoDB;
+) 
 
 
 CREATE TABLE promo_codes (
@@ -141,7 +141,7 @@ CREATE TABLE promo_codes (
     CONSTRAINT ck_promo_min      CHECK (min_order_total >= 0),
     CONSTRAINT ck_promo_dates    CHECK (valid_to >= valid_from),
     CONSTRAINT ck_promo_used     CHECK (times_used >= 0)
-) ENGINE = InnoDB;
+) 
 
 
 CREATE TABLE cart_items (
@@ -157,7 +157,7 @@ CREATE TABLE cart_items (
     CONSTRAINT fk_cart_product  FOREIGN KEY (product_id) REFERENCES products(product_id)
                                 ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT ck_cart_qty      CHECK (qty > 0)
-) ENGINE = InnoDB;
+) 
 
 
 CREATE TABLE orders (
@@ -181,7 +181,7 @@ CREATE TABLE orders (
     CONSTRAINT ck_orders_subtotal  CHECK (subtotal >= 0),
     CONSTRAINT ck_orders_discount  CHECK (discount_amount >= 0),
     CONSTRAINT ck_orders_total     CHECK (total >= 0)
-) ENGINE = InnoDB;
+) 
 
 CREATE INDEX idx_orders_status ON orders(status);
 CREATE INDEX idx_orders_date   ON orders(ordered_at);
@@ -200,7 +200,7 @@ CREATE TABLE order_items (
                                 ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT ck_oi_qty        CHECK (qty > 0),
     CONSTRAINT ck_oi_price      CHECK (unit_price >= 0)
-) ENGINE = InnoDB;
+) 
 
 
 CREATE TABLE payments (
@@ -215,7 +215,7 @@ CREATE TABLE payments (
     CONSTRAINT fk_pay_order    FOREIGN KEY (order_id) REFERENCES orders(order_id)
                                ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT ck_pay_amount   CHECK (amount >= 0)
-) ENGINE = InnoDB;
+) 
 
 
 CREATE OR REPLACE VIEW v_low_stock AS

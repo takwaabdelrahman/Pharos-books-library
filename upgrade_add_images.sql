@@ -30,3 +30,4 @@ UPDATE products SET image_path = 'covers/p21.jpg' WHERE product_id = 21;
 UPDATE products SET image_path = 'covers/p22.jpg' WHERE product_id = 22;
 UPDATE products SET image_path = 'covers/p23.jpg' WHERE product_id = 23;
 UPDATE products SET image_path = 'covers/p24.jpg' WHERE product_id = 24;
+UPDATE products SET image_path = 'covers/p25.jpg' WHERE product_id = 25;

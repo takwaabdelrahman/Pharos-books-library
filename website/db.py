@@ -8,13 +8,18 @@ or fully fails (database requirement D3).
 import pymysql
 from flask import g
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 DB_CONFIG = {
-    "host": "127.0.0.1",
-    "port": 3306,
-    "user": "pharos",
-    "password": "pharos_pass",
-    "database": "pharos_books",
-    "charset": "utf8mb4",
+    "host": os.getenv("DB_HOST"),
+    "port": int(os.getenv("DB_PORT", 3306)),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "database": os.getenv("DB_NAME"),
+    "charset": os.getenv("DB_CHARSET", "utf8mb4"),
     "cursorclass": pymysql.cursors.DictCursor,
     "autocommit": False,
 }

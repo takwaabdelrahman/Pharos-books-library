@@ -11,11 +11,15 @@ from db import query, execute
 from auth import (current_user, login_required, admin_required, hash_password,
                   verify_password, login_user, logout_user)
 from admin import admin_bp
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 def create_app():
     app = Flask(__name__)
-    app.secret_key = "pharos-books-demo-secret-key-change-me"
+    app.secret_key = os.getenv("SECRET_KEY")
     app.permanent_session_lifetime = __import__("datetime").timedelta(days=7)
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024   
@@ -500,4 +504,4 @@ def create_app():
 
 
 if __name__ == "__main__":
-    create_app().run(host="0.0.0.0", port=5000, debug=False)
+    create_app().run(host="0.0.0.0", port=5002, debug=True)

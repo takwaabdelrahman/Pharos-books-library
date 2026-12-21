@@ -20,7 +20,7 @@ from auth import current_user, admin_required
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
 # ---------------------------------------------------------------- image upload
-UPLOAD_DIR_NAME = "uploads"          # lives under website/static/
+UPLOAD_DIR_NAME = "uploads"          
 ALLOWED_IMAGE_EXT = {"jpg", "jpeg", "png", "gif", "webp"}
 MAX_IMAGE_BYTES = 5 * 1024 * 1024    # 5 MB
 

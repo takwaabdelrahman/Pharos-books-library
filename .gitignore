@@ -4,8 +4,11 @@ __pycache__/
 .venv/
 venv/
 
+# Environment variables
+.env
+
 # Editors / OS
 .vscode/
 .idea/
 .DS_Store
-Thumbs.db
+Thumbs.dbgit status

@@ -68,7 +68,8 @@ INSERT INTO products (product_id, title, author, isbn, category_id, supplier_id,
 (21, 'Islands of the Red Sea',        'Hazem Fouad',     '9789770100021', 6, 4, 'Reefs, mangroves and the life around them.',                   270.00,  4,  6, 'covers/p21.jpg'),
 (22, 'Machine Learning First Steps',  'Ola Nabil',       '9789770100022', 2, 3, 'Your first models, from linear regression to clustering.',     520.00, 13,  6, 'covers/p22.jpg'),
 (23, 'Grandmother''s Tales',          'Doaa Fahim',      '9789770100023', 4, 1, 'Twelve folk tales retold for young readers.',                  130.00,  0,  5, 'covers/p23.jpg'),
-(24, 'Cairo Nights Cookbook',         'Hoda Mansour',    '9789770100024', 5, 4, 'Street food classics to cook at home.',                        175.00, 21,  5, 'covers/p24.jpg');
+(24, 'Cairo Nights Cookbook',         'Hoda Mansour',    '9789770100024', 5, 4, 'Street food classics to cook at home.',                        175.00, 21,  5, 'covers/p24.jpg'),
+(25, 'Le petit prince',               'Antoine de Saint-Exupéry', '9789770100025', 5,3,'The beloved classic story about a young prince travels through space--a profound philosophical tale about loneliness and loss, and love and friendship.',400,4,5,'covers/p25.jpg');
 
 
 INSERT INTO promo_codes (promo_id, code, discount_percent, min_order_total, max_discount, valid_from, valid_to, usage_limit, times_used, is_active) VALUES
@@ -151,3 +152,29 @@ INSERT INTO cart_items (user_id, product_id, qty) VALUES
 (4,  5, 1),
 (5,  8, 1);
 
+INSERT INTO products (
+    product_id,
+    title,
+    author,
+    isbn,
+    category_id,
+    supplier_id,
+    description,
+    price,
+    stock_qty,
+    reorder_level,
+    image_path
+)
+VALUES (
+    25,
+    'Le petit prince',
+    'Antoine de Saint-Exupéry',
+    '9789770100025',
+    5,
+    3,
+    'The beloved classic story about a young prince travels through space--a profound philosophical tale about loneliness and loss, and love and friendship.',
+    400,
+    4,
+    5,
+    'covers/p25.jpg'
+);
